@@ -18,3 +18,16 @@ body { color: var(--color-ink); }
 @utility btn-light { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition bg-white text-ink hover:bg-brand-50 ring-1 ring-slate-200; }
 @utility container-x { @apply mx-auto max-w-6xl px-5; }
 @utility eyebrow { @apply text-sm font-semibold uppercase tracking-wider text-brand-600; }
+
+.prose-zp { font-size: 1.075rem; line-height: 1.75; color: #334155; }
+.prose-zp h2 { font-size: 1.6rem; font-weight: 700; color: var(--color-ink); margin: 2.2rem 0 .8rem; line-height: 1.25; }
+.prose-zp h3 { font-size: 1.2rem; font-weight: 700; color: var(--color-ink); margin: 1.6rem 0 .5rem; }
+.prose-zp p { margin: 1rem 0; }
+.prose-zp ul, .prose-zp ol { margin: 1rem 0; padding-left: 1.4rem; }
+.prose-zp ul { list-style: disc; } .prose-zp ol { list-style: decimal; }
+.prose-zp li { margin: .35rem 0; }
+.prose-zp a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; }
+.prose-zp strong { color: var(--color-ink); }
+.prose-zp table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: .95rem; }
+.prose-zp th, .prose-zp td { border: 1px solid #e2e8f0; padding: .6rem .8rem; text-align: left; vertical-align: top; }
+.prose-zp th { background: var(--color-brand-50); }

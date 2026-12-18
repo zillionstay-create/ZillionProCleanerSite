@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+const posts = Object.entries(import.meta.glob('./blog/*.md', { eager: true }))
+  .map(([path, mod]: [string, any]) => ({ slug: path.replace('./blog/', '').replace('.md', ''), ...mod.frontmatter }))
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+---
+<Layout title="Cleaning Tips & Guides | ZillionPro Cleaners Blog" description="Cleaning guides for Calgary homeowners, renters, Airbnb hosts and businesses: checklists, pricing guides and expert tips from ZillionPro Cleaners.">
+  <section class="bg-brand-50">
+    <div class="container-x py-16 text-center max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-extrabold">Cleaning tips & guides</h1>
+      <p class="mt-4 text-lg text-slate-600">Practical checklists and advice for Calgary homes, rentals and businesses.</p>
+    </div>
+  </section>
+  <section class="container-x py-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {posts.map((p) => (
+      <a href={`/blog/${p.slug}`} class="group rounded-3xl overflow-hidden ring-1 ring-slate-100 hover:shadow-xl transition flex flex-col bg-white">
+        <img src={p.image} alt="" width="1600" height="900" loading="lazy" class="aspect-[16/9] object-cover w-full" />
+        <div class="p-6 flex flex-col flex-1">
+          <h2 class="text-lg font-bold leading-snug group-hover:text-brand-700">{p.title}</h2>
+          <p class="mt-2 text-sm text-slate-600 flex-1">{p.description}</p>
+          <p class="mt-4 text-brand-600 font-semibold text-sm">Read the guide →</p>
+        </div>
+      </a>
+    ))}
+  </section>
+  <CtaBand />
+</Layout>

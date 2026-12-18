@@ -231,3 +231,35 @@ export const generalFaqs = [
   { q: 'Do you offer discounts for recurring cleaning?', a: 'Yes. Weekly, bi-weekly and contract clients get lower rates than one-time cleans.' },
   { q: 'Do you charge a travel fee outside Calgary?', a: 'Nearby towns are often included. Any travel fee will be clearly listed in your quote.' },
 ];
+
+export type Town = { slug: string; name: string; drive: string; intro: string; notes: string[] };
+export const towns: Town[] = [
+  {
+    slug: 'cleaning-services-airdrie',
+    name: 'Airdrie',
+    drive: 'just north of Calgary on the QE2',
+    intro: 'Airdrie is one of Alberta’s fastest-growing cities, with new communities going up every year. We help Airdrie homeowners, landlords and builders keep homes spotless, from recurring house cleaning to move-out and post-construction cleans.',
+    notes: ['Post-construction cleans for new builds in growing communities', 'Move-in cleans for new homeowners', 'Recurring house cleaning for busy commuter families'],
+  },
+  {
+    slug: 'cleaning-services-cochrane',
+    name: 'Cochrane',
+    drive: 'west of Calgary along Highway 1A',
+    intro: 'From Sunset Ridge to Fireside, we bring the same checklist-driven cleaning to Cochrane homes, rentals and businesses that we provide across Calgary.',
+    notes: ['Short-term rental turnovers for mountain-gateway stays', 'Deep cleans after a long winter of mud and gravel', 'Office and retail cleaning on the main street'],
+  },
+  {
+    slug: 'cleaning-services-okotoks',
+    name: 'Okotoks',
+    drive: 'south of Calgary on Highway 2A',
+    intro: 'Okotoks families and businesses trust ZillionPro Cleaners for reliable, insured cleaning with clear, fixed pricing and no hourly surprises.',
+    notes: ['Recurring weekly and bi-weekly house cleaning', 'Move-in and move-out cleaning for renters and sellers', 'Renovation cleanup for homeowners and contractors'],
+  },
+  {
+    slug: 'cleaning-services-chestermere',
+    name: 'Chestermere',
+    drive: 'just east of Calgary',
+    intro: 'Whether you live by the lake or in one of Chestermere’s newer communities, we make it easy to keep your home or rental guest-ready and spotless.',
+    notes: ['Airbnb and vacation rental turnovers', 'Deep cleaning for larger family homes', 'Post-construction cleaning for new builds'],
+  },
+];

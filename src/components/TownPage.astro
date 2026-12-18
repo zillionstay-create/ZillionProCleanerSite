@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from './QuoteForm.astro';
+import CtaBand from './CtaBand.astro';
+import Faq from './Faq.astro';
+import { business, services, towns, type Town } from '../data/site';
+const { t } = Astro.props as { t: Town };
+const others = towns.filter((o) => o.slug !== t.slug);
+const faqs = [
+  { q: `Do you charge a travel fee for ${t.name}?`, a: `${t.name} is part of our regular service area. If any travel fee applies, it is shown clearly in your quote before you book.` },
+  { q: `How soon can you clean in ${t.name}?`, a: 'We can often schedule within a few days, and same-day Airbnb turnovers are available. Contact us for current availability.' },
+  { q: 'Do you bring your own supplies?', a: 'Yes. All equipment and cleaning products are included in the price.' },
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Cleaning services in ${t.name}, AB`,
+  provider: { '@id': `${business.url}/#business` },
+  areaServed: { '@type': 'City', name: t.name, containedInPlace: { '@type': 'State', name: 'Alberta' } },
+}];
+---
+<Layout title={`Cleaning Services ${t.name} AB | House, Airbnb & Move-Out Cleaning`} description={`Professional cleaning in ${t.name}, Alberta: house cleaning, deep cleaning, move-out, Airbnb turnovers, commercial and post-construction. Free quotes. Call ${business.phone}.`} schema={schema}>
+  <section class="bg-brand-50">
+    <div class="container-x py-14 md:py-20 max-w-3xl">
+      <nav class="text-sm text-slate-500" aria-label="Breadcrumb"><a href="/" class="hover:underline">Home</a> / <a href="/service-areas" class="hover:underline">Service Areas</a> / {t.name}</nav>
+      <h1 class="mt-3 text-4xl md:text-5xl font-extrabold leading-tight">Cleaning services in {t.name}, Alberta</h1>
+      <p class="mt-5 text-lg text-slate-600">{t.intro}</p>
+      <p class="mt-3 text-slate-600">We serve {t.name} from our Calgary base, {t.drive}.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#quote" class="btn-primary text-lg">Get a Free Quote</a>
+        <a href={business.phoneHref} class="btn-light text-lg">Call {business.phone}</a>
+      </div>
+    </div>
+  </section>
+  <section class="container-x py-16">
+    <h2 class="text-3xl font-bold">Popular in {t.name}</h2>
+    <ul class="mt-6 grid gap-3 md:grid-cols-3">{t.notes.map((n) => <li class="rounded-2xl bg-slate-50 p-5">✓ {n}</li>)}</ul>
+    <h2 class="mt-14 text-3xl font-bold">All our services in {t.name}</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <a href={`/${s.slug}`} class="rounded-2xl ring-1 ring-slate-100 p-6 hover:shadow-lg transition">
+          <h3 class="font-bold text-lg">{s.short}</h3>
+          <p class="mt-1 text-brand-700 font-semibold">{s.price}</p>
+          <p class="mt-2 text-sm text-slate-600">{s.priceNote}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="quote" class="container-x grid gap-10 pb-16 lg:grid-cols-2 items-start scroll-mt-24">
+    <div>
+      <h2 class="text-3xl font-bold">Get your free {t.name} quote</h2>
+      <p class="mt-4 text-slate-600 text-lg">Tell us about your space and we'll send a clear, fixed price, usually the same day.</p>
+    </div>
+    <QuoteForm />
+  </section>
+  <Faq faqs={faqs} title={`${t.name} cleaning FAQs`} />
+  <section class="container-x pb-16">
+    <h2 class="text-2xl font-bold">We also clean in</h2>
+    <div class="mt-5 flex flex-wrap gap-3"><a href="/service-areas" class="btn-light">Calgary</a>{others.map((o) => <a href={`/${o.slug}`} class="btn-light">{o.name}</a>)}</div>
+  </section>
+  <CtaBand />
+</Layout>

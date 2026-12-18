@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { business, services, generalFaqs, serviceAreas } from '../data/site';
 
+const posts = Object.entries(import.meta.glob('./blog/*.md', { eager: true })).map(([path, m]: [string, any]) => ({ slug: path.replace('./blog/', '').replace('.md', ''), ...m.frontmatter })).slice(0, 3);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -129,6 +130,13 @@ const steps = [
       <p class="mt-4 text-slate-600 text-lg">Send the form, or call or text <a class="font-semibold text-brand-700" href={business.phoneHref}>{business.phone}</a>. We'll reply with a clear price, usually the same day.</p>
     </div>
     <QuoteForm compact />
+  </section>
+
+  <section class="container-x pb-6">
+    <div class="flex items-end justify-between gap-4"><h2 class="text-3xl font-bold">Cleaning tips & guides</h2><a href="/blog" class="text-brand-700 font-semibold">All guides →</a></div>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {posts.map((p) => <a href={`/blog/${p.slug}`} class="rounded-2xl ring-1 ring-slate-100 p-6 hover:shadow-lg transition"><h3 class="font-bold leading-snug">{p.title}</h3><p class="mt-2 text-sm text-slate-600">{p.description}</p></a>)}
+    </div>
   </section>
 
   <Faq faqs={generalFaqs} />
