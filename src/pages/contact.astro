@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { business } from '../data/site';
+---
+<Layout title="Contact ZillionPro Cleaners | Free Cleaning Quote in Calgary" description="Get a free cleaning quote in Calgary. Call or text 587-377-4721, email hello@zillionprocleaners.com, or send the quick form. We usually reply the same day.">
+  <section class="bg-brand-50">
+    <div class="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-2 items-start">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold">Get your free quote</h1>
+        <p class="mt-4 text-lg text-slate-600">Tell us about your space and we'll reply with a clear, fixed price, usually the same day.</p>
+        <div class="mt-8 grid gap-4">
+          <a href={business.phoneHref} class="rounded-2xl bg-white p-5 ring-1 ring-slate-100 hover:shadow-md"><p class="text-sm text-slate-500">Call or text</p><p class="text-xl font-bold">{business.phone}</p></a>
+          <a href={`mailto:${business.email}`} class="rounded-2xl bg-white p-5 ring-1 ring-slate-100 hover:shadow-md"><p class="text-sm text-slate-500">Email</p><p class="text-xl font-bold break-all">{business.email}</p></a>
+          <div class="rounded-2xl bg-white p-5 ring-1 ring-slate-100"><p class="text-sm text-slate-500">Based in</p><p class="text-xl font-bold">Calgary, Alberta</p></div>
+        </div>
+      </div>
+      <QuoteForm />
+    </div>
+  </section>
+  <script is:inline>
+    const slug = new URLSearchParams(location.search).get('service');
+    const opt = slug && document.querySelector(`option[data-slug="${CSS.escape(slug)}"]`);
+    if (opt) opt.selected = true;
+  </script>
+</Layout>

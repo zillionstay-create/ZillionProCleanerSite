@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { serviceAreas, services } from '../data/site';
+---
+<Layout title="Cleaning Service Areas | Calgary, Airdrie, Cochrane & More" description="ZillionPro Cleaners serves every Calgary quadrant plus Airdrie, Cochrane, Chestermere, Okotoks, High River and Strathmore. Check if we clean in your area.">
+  <section class="bg-brand-50">
+    <div class="container-x py-16 text-center max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-extrabold">Areas we serve</h1>
+      <p class="mt-4 text-lg text-slate-600">We clean homes, rentals and businesses across Calgary and nearby communities.</p>
+    </div>
+  </section>
+  <section class="container-x py-16 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="text-2xl font-bold">Calgary</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-3">{serviceAreas.calgary.map((a) => <li class="rounded-xl bg-slate-50 px-4 py-3">{a}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold">Surrounding communities</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-3">{serviceAreas.nearby.map((a) => <li class="rounded-xl bg-slate-50 px-4 py-3">{a}</li>)}</ul>
+      <p class="mt-5 text-slate-600">Don't see your area? <a href="/contact" class="text-brand-700 font-semibold">Ask us</a>. We often travel further for larger or recurring jobs.</p>
+    </div>
+  </section>
+  <section class="container-x pb-16">
+    <h2 class="text-2xl font-bold">Services available in every area</h2>
+    <div class="mt-5 flex flex-wrap gap-3">{services.map((s) => <a href={`/${s.slug}`} class="btn-light">{s.short}</a>)}</div>
+  </section>
+  <CtaBand />
+</Layout>

@@ -1,0 +1,143 @@
+---
+import '../styles/global.css';
+import { business, services, sisterSites } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: object[];
+  noindex?: boolean;
+}
+const { title, description, image = '/images/og-image.jpg', schema = [], noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(path, business.url).href;
+const ogImage = new URL(image, business.url).href;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'HouseCleaningService',
+  '@id': `${business.url}/#business`,
+  name: business.name,
+  legalName: business.legalName,
+  url: business.url,
+  telephone: '+1-587-377-4721',
+  email: business.email,
+  image: ogImage,
+  priceRange: '$$',
+  address: { '@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA' },
+  areaServed: ['Calgary', 'Airdrie', 'Cochrane', 'Chestermere', 'Okotoks', 'High River', 'Strathmore'].map((n) => ({ '@type': 'City', name: n })),
+  sameAs: sisterSites.map((s) => s.url),
+};
+
+const nav = [
+  { href: '/#services', label: 'Services' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/service-areas', label: 'Service Areas' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0284c7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body class="bg-white font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3">Skip to content</a>
+
+    <div class="bg-ink text-white text-sm">
+      <div class="container-x flex items-center justify-between py-2 gap-4">
+        <p class="hidden sm:block">Insured cleaning across Calgary & area</p>
+        <div class="flex gap-5 ml-auto">
+          <a href={business.phoneHref} class="hover:underline">Call {business.phone}</a>
+          <a href={`mailto:${business.email}`} class="hidden md:inline hover:underline">{business.email}</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100">
+      <div class="container-x flex items-center justify-between py-3">
+        <a href="/" class="flex items-center gap-2 font-extrabold text-xl tracking-tight" aria-label="ZillionPro Cleaners home">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>ZillionPro<span class="text-brand-600"> Cleaners</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 font-medium" aria-label="Main">
+          {nav.map((n) => <a href={n.href} class="hover:text-brand-600">{n.label}</a>)}
+          <a href="/contact" class="btn-primary !py-2">Free Quote</a>
+        </nav>
+        <details class="md:hidden relative">
+          <summary class="list-none cursor-pointer p-2 rounded-lg ring-1 ring-slate-200" aria-label="Open menu">☰</summary>
+          <div class="absolute right-0 mt-2 w-64 rounded-2xl bg-white shadow-xl ring-1 ring-slate-100 p-3 flex flex-col">
+            {services.map((s) => <a href={`/${s.slug}`} class="px-3 py-2 rounded-lg hover:bg-brand-50">{s.short}</a>)}
+            <hr class="my-2 border-slate-100" />
+            {nav.slice(1).map((n) => <a href={n.href} class="px-3 py-2 rounded-lg hover:bg-brand-50">{n.label}</a>)}
+            <a href="/contact" class="btn-primary mt-2">Get a Free Quote</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="bg-ink text-slate-300 mt-20">
+      <div class="container-x grid gap-10 py-14 md:grid-cols-4">
+        <div>
+          <p class="text-white font-bold text-lg">ZillionPro Cleaners</p>
+          <p class="mt-3 text-sm leading-relaxed">Residential, Airbnb, commercial and post-construction cleaning in Calgary and surrounding communities.</p>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Services</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {services.map((s) => <li><a href={`/${s.slug}`} class="hover:text-white">{s.short}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Company</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="/pricing" class="hover:text-white">Pricing</a></li>
+            <li><a href="/service-areas" class="hover:text-white">Service Areas</a></li>
+            <li><a href="/contact" class="hover:text-white">Contact & Quote</a></li>
+          </ul>
+          <p class="text-white font-semibold mt-6">Our family of businesses</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {sisterSites.map((s) => <li><a href={s.url} class="hover:text-white underline" target="_blank" rel="noopener">{s.name}</a> – {s.desc}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="text-white font-semibold">Contact</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href={business.phoneHref} class="hover:text-white">{business.phone}</a></li>
+            <li><a href={`mailto:${business.email}`} class="hover:text-white">{business.email}</a></li>
+            <li>Calgary, Alberta, Canada</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <p class="container-x py-5 text-xs">© {new Date().getFullYear()} ZillionPro Cleaners, operated by {business.legalName}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 gap-2 p-3 bg-white/95 border-t border-slate-200">
+      <a href={business.phoneHref} class="btn-light !py-2.5">Call now</a>
+      <a href="/contact" class="btn-primary !py-2.5">Free Quote</a>
+    </div>
+    <div class="md:hidden h-16"></div>
+  </body>
+</html>

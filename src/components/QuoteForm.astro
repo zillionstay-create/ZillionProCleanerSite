@@ -1,0 +1,38 @@
+---
+import { services } from '../data/site';
+interface Props { compact?: boolean; preselect?: string }
+const { compact = false, preselect = '' } = Astro.props;
+---
+<form action="/contact.php" method="post" class="grid gap-4 rounded-3xl bg-white p-6 md:p-8 shadow-xl ring-1 ring-slate-100">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="grid gap-1 text-sm font-medium">Name *
+      <input name="name" required autocomplete="name" class="rounded-xl border border-slate-300 px-4 py-3 font-normal focus:outline-brand-500" />
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Phone *
+      <input name="phone" type="tel" required autocomplete="tel" class="rounded-xl border border-slate-300 px-4 py-3 font-normal focus:outline-brand-500" />
+    </label>
+  </div>
+  <label class="grid gap-1 text-sm font-medium">Email *
+    <input name="email" type="email" required autocomplete="email" class="rounded-xl border border-slate-300 px-4 py-3 font-normal focus:outline-brand-500" />
+  </label>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="grid gap-1 text-sm font-medium">Service *
+      <select name="service" required class="rounded-xl border border-slate-300 px-4 py-3 font-normal bg-white">
+        <option value="">Choose a service</option>
+        {services.map((s) => <option value={s.short} data-slug={s.slug} selected={s.slug === preselect}>{s.short}</option>)}
+        <option value="Other">Other / not sure</option>
+      </select>
+    </label>
+    <label class="grid gap-1 text-sm font-medium">Area or postal code
+      <input name="area" autocomplete="postal-code" class="rounded-xl border border-slate-300 px-4 py-3 font-normal" />
+    </label>
+  </div>
+  {!compact && (
+    <label class="grid gap-1 text-sm font-medium">Tell us about the space
+      <textarea name="message" rows="4" placeholder="Bedrooms/bathrooms or square footage, preferred date, how often…" class="rounded-xl border border-slate-300 px-4 py-3 font-normal"></textarea>
+    </label>
+  )}
+  <div class="hidden" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <button type="submit" class="btn-primary w-full text-lg">Get My Free Quote</button>
+  <p class="text-xs text-slate-500 text-center">We usually reply the same day. No spam, ever.</p>
+</form>
