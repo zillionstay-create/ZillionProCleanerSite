@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Post-Renovation Cleaning in Calgary: What Builders and Homeowners Should Expect"
 description: "What post-construction cleaning includes, the rough, final and touch-up phases, and how to plan the cleanup after a Calgary renovation or new build."
 date: "2026-12-18"
-image: "/images/hero-construction.jpg"
+image: "/images/bathroom-new.jpg"
 service: "post-construction-cleaning-calgary"
 ---
 

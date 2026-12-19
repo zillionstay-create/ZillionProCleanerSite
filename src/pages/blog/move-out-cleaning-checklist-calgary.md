@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Move-Out Cleaning Checklist for Calgary Renters: Get Your Deposit Back"
 description: "A room-by-room move-out cleaning checklist for Calgary tenants. What landlords check at the final inspection and how to get your damage deposit back."
 date: "2026-12-18"
-image: "/images/hero-construction.jpg"
+image: "/images/dining-room.jpg"
 service: "move-in-move-out-cleaning-calgary"
 ---
 

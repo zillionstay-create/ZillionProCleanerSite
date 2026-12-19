@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Deep Clean vs Regular Clean: Which One Do You Need?"
 description: "The difference between a deep clean and a regular house clean, what each includes, and when Calgary homeowners should book one or the other."
 date: "2026-12-18"
-image: "/images/hero-living-room.jpg"
+image: "/images/kitchen-modern.jpg"
 service: "deep-cleaning-calgary"
 ---
 

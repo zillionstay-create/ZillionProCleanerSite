@@ -38,7 +38,7 @@ export const services: Service[] = [
     metaTitle: 'Airbnb Cleaning Calgary | Turnover Cleaning from $75',
     metaDescription:
       'Reliable Airbnb and short-term rental turnover cleaning in Calgary from $75. Guest-ready staging, restocking checks and photo reports between every stay.',
-    image: '/images/hero-airbnb.jpg',
+    image: '/images/bedroom-towels.jpg',
     price: 'From $75',
     priceNote: 'per turnover, based on property size',
     intro:
@@ -72,7 +72,7 @@ export const services: Service[] = [
     metaTitle: 'House Cleaning Calgary | Weekly, Bi-Weekly & One-Time',
     metaDescription:
       'Professional house cleaning in Calgary. Weekly, bi-weekly, monthly or one-time home cleaning by insured cleaners who bring their own supplies.',
-    image: '/images/hero-living-room.jpg',
+    image: '/images/living-room-bright.jpg',
     price: 'Free quote',
     priceNote: 'based on home size and how often we clean',
     intro:
@@ -103,7 +103,7 @@ export const services: Service[] = [
     metaTitle: 'Deep Cleaning Calgary | Top-to-Bottom Home Cleaning',
     metaDescription:
       'Top-to-bottom deep cleaning in Calgary for homes and rentals. Inside appliances, baseboards, cabinets and built-up grime. Get a free quote.',
-    image: '/images/hero-living-room.jpg',
+    image: '/images/kitchen-modern.jpg',
     price: 'Free quote',
     priceNote: 'based on size and condition',
     intro:
@@ -134,7 +134,7 @@ export const services: Service[] = [
     metaTitle: 'Move Out Cleaning Calgary | Move-In Cleaning for Tenants & Landlords',
     metaDescription:
       'Move-in and move-out cleaning in Calgary for tenants, landlords and realtors. Empty-home deep clean to help you get your damage deposit back.',
-    image: '/images/hero-construction.jpg',
+    image: '/images/dining-room.jpg',
     price: 'Free quote',
     priceNote: 'based on home size',
     intro:
@@ -194,7 +194,7 @@ export const services: Service[] = [
     metaTitle: 'Post Construction Cleaning Calgary | Renovation Cleanup',
     metaDescription:
       'Post-construction and renovation cleaning in Calgary for builders, contractors and homeowners. Dust, debris and final-clean ready for handover.',
-    image: '/images/hero-construction.jpg',
+    image: '/images/bathroom-new.jpg',
     price: 'Custom quote',
     priceNote: 'based on project size and phase',
     intro:
@@ -270,3 +270,14 @@ export const pic = (jpg: string, sizes = '(min-width: 1024px) 50vw, 100vw') => (
   srcset: `${jpg.replace(/\.jpg$/, '-800.webp')} 800w, ${jpg.replace(/\.jpg$/, '.webp')} 1600w`,
   sizes,
 });
+
+export const gallery = [
+  { img: '/images/condo-mountain-view.jpg', alt: 'Bright open-plan condo living room with mountain view' },
+  { img: '/images/kitchen-modern.jpg', alt: 'Spotless modern kitchen with stainless steel appliances' },
+  { img: '/images/bedroom-towels.jpg', alt: 'Hotel-style made bed with rolled towels for guests' },
+  { img: '/images/bathroom-new.jpg', alt: 'Sparkling clean bathroom with tiled shower' },
+  { img: '/images/dining-kitchen.jpg', alt: 'Clean dining area and kitchen' },
+  { img: '/images/kids-bedroom.jpg', alt: 'Fresh, tidy kids bedroom with space mural' },
+  { img: '/images/living-room-bright.jpg', alt: 'Sunny, freshly cleaned living room' },
+  { img: '/images/bathroom-vanity.jpg', alt: 'Polished bathroom vanity and mirror' },
+];

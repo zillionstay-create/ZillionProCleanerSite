@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "Airbnb Turnover Cleaning Checklist for Calgary Hosts"
 description: "The complete Airbnb turnover checklist for Calgary short-term rental hosts. What to clean, restock and check between guests to protect your 5-star reviews."
 date: "2026-12-18"
-image: "/images/hero-airbnb.jpg"
+image: "/images/bedroom-towels.jpg"
 service: "airbnb-cleaning-calgary"
 ---
 

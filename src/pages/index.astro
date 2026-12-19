@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { business, services, generalFaqs, serviceAreas, pic } from '../data/site';
+import { business, services, generalFaqs, serviceAreas, pic, gallery } from '../data/site';
 
 const posts = Object.entries(import.meta.glob('./blog/*.md', { eager: true })).map(([path, m]: [string, any]) => ({ slug: path.replace('./blog/', '').replace('.md', ''), ...m.frontmatter })).slice(0, 3);
 const faqSchema = {
@@ -48,7 +48,7 @@ const steps = [
         </ul>
       </div>
       <div class="relative">
-        <img {...pic('/images/hero-living-room.jpg')} alt="Bright, freshly cleaned Calgary living room" width="1600" height="900" class="rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full" fetchpriority="high" />
+        <img {...pic('/images/living-room-leather.jpg')} alt="Freshly cleaned Calgary living room with leather sofas" width="1600" height="900" class="rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -110,7 +110,20 @@ const steps = [
         <a href="https://zillionstay.com" class="btn-light" target="_blank" rel="noopener">Visit ZillionStay →</a>
       </div>
     </div>
-    <img {...pic('/images/hero-airbnb.jpg')} alt="Guest-ready short-term rental bedroom in Calgary" width="1600" height="900" loading="lazy" class="rounded-3xl shadow-xl aspect-[4/3] object-cover w-full" />
+    <img {...pic('/images/bedroom-blue.jpg')} alt="Guest-ready bedroom in a Calgary short-term rental" width="1600" height="900" loading="lazy" class="rounded-3xl shadow-xl aspect-[4/3] object-cover w-full" />
+  </section>
+
+  <section class="container-x pb-16">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="eyebrow">Our work</p>
+      <h2 class="mt-2 text-3xl md:text-4xl font-bold">Spaces we keep spotless</h2>
+      <p class="mt-3 text-slate-600">Real Calgary-area homes and rentals we clean and keep guest-ready.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+      {gallery.map((g, i) => (
+        <img {...pic(g.img, '(min-width: 1024px) 25vw, 50vw')} alt={g.alt} width="1600" height="1067" loading="lazy" class:list={['w-full object-cover rounded-2xl', i === 0 ? 'col-span-2 row-span-2 h-full aspect-[3/2] lg:aspect-auto' : 'aspect-[3/2]']} />
+      ))}
+    </div>
   </section>
 
   <section class="bg-brand-50">

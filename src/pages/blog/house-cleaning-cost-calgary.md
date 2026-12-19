@@ -3,7 +3,7 @@ layout: ../../layouts/BlogPost.astro
 title: "How Much Does House Cleaning Cost in Calgary? (2027 Guide)"
 description: "What affects the price of house cleaning in Calgary: home size, condition, frequency and type of clean. Plus how to get an accurate fixed-price quote."
 date: "2026-12-18"
-image: "/images/hero-living-room.jpg"
+image: "/images/living-room-bright.jpg"
 service: "residential-cleaning-calgary"
 ---
 
