@@ -281,3 +281,42 @@ export const gallery = [
   { img: '/images/living-room-bright.jpg', alt: 'Sunny, freshly cleaned living room' },
   { img: '/images/bathroom-vanity.jpg', alt: 'Polished bathroom vanity and mirror' },
 ];
+
+// Amazon Associates. Product boxes only show once a tracking ID is set here.
+export const amazon = { store: 'https://www.amazon.ca', tag: '' };
+export const amazonLink = (query: string) =>
+  `${amazon.store}/s?k=${encodeURIComponent(query)}${amazon.tag ? `&tag=${amazon.tag}` : ''}`;
+
+export const blogProducts: Record<string, { name: string; why: string; query: string }[]> = {
+  'house-cleaning-cost-calgary': [
+    { name: 'Microfibre cleaning cloths (bulk pack)', why: 'Streak-free on glass, stainless steel and counters between professional cleans.', query: 'microfiber cleaning cloths bulk' },
+    { name: 'Cordless stick vacuum', why: 'Quick daily pickups keep floors tidy between visits.', query: 'cordless stick vacuum' },
+    { name: 'All-purpose cleaner concentrate', why: 'One refillable bottle for most surfaces.', query: 'all purpose cleaner concentrate' },
+  ],
+  'move-out-cleaning-checklist-calgary': [
+    { name: 'Magic eraser sponges', why: 'Lifts scuffs off walls and baseboards before the inspection.', query: 'magic eraser sponges' },
+    { name: 'Heavy-duty oven cleaner', why: 'The oven is the #1 thing landlords check.', query: 'heavy duty oven cleaner' },
+    { name: 'Grout cleaning brush set', why: 'Gets into tile lines and window tracks.', query: 'grout cleaning brush set' },
+  ],
+  'airbnb-turnover-checklist-calgary': [
+    { name: 'Hotel-quality white bath towels', why: 'Bleachable and look crisp in listing photos.', query: 'hotel white bath towels set' },
+    { name: 'Hotel-style bed sheet sets', why: 'Keep two sets per bed for fast turnovers.', query: 'hotel collection bed sheets queen' },
+    { name: 'Guest toiletry refill dispensers', why: 'Less waste and easy restocking than mini bottles.', query: 'shower dispenser bottles shampoo conditioner body wash' },
+    { name: 'Boot tray and entrance mat', why: 'Essential for Calgary winters.', query: 'boot tray entrance mat' },
+  ],
+  'deep-clean-vs-regular-clean': [
+    { name: 'Handheld steam cleaner', why: 'Cuts through grime on grout, stovetops and tracks without harsh chemicals.', query: 'handheld steam cleaner' },
+    { name: 'Descaler for limescale', why: 'Calgary has hard water, so this tackles taps and shower glass.', query: 'limescale remover bathroom' },
+    { name: 'Extendable duster', why: 'Reach fans, vents and tops of cabinets.', query: 'extendable microfiber duster' },
+  ],
+  'post-renovation-cleaning-guide': [
+    { name: 'HEPA shop vacuum', why: 'Captures fine drywall dust that regular vacuums blow around.', query: 'HEPA shop vacuum drywall dust' },
+    { name: 'Zip door dust barrier', why: 'Seals off work areas during renovations.', query: 'zip door dust barrier' },
+    { name: 'Furnace filters (MERV 11+)', why: 'Change them after construction so dust stops circulating.', query: 'furnace filter MERV 11' },
+  ],
+  'office-cleaning-frequency-calgary': [
+    { name: 'Disinfecting wipes (bulk)', why: 'For high-touch surfaces between scheduled cleans.', query: 'disinfecting wipes bulk' },
+    { name: 'Touchless soap dispensers', why: 'Fewer germs at washroom and kitchen sinks.', query: 'touchless soap dispenser' },
+    { name: 'Office recycling bin sets', why: 'Keeps waste sorted and easy to empty.', query: 'office recycling bins set' },
+  ],
+};
