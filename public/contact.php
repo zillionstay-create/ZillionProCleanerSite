@@ -1,6 +1,7 @@
 <?php
 // Quote form handler: emails each request to the business inbox.
 $to = 'hello@zillionprocleaners.com';
+$cc = 'hello@zillionstay.com';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /contact'); exit; }
 
@@ -32,6 +33,7 @@ $body .= 'Sent: ' . date('Y-m-d H:i') . "\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '
 
 $headers  = "From: ZillionPro Website <noreply@zillionprocleaners.com>\r\n";
 $headers .= "Reply-To: $email\r\n";
+$headers .= "Cc: $cc\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
 $ok = mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-fnoreply@zillionprocleaners.com');
