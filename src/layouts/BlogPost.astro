@@ -50,12 +50,12 @@ const nice = new Date(date).toLocaleDateString('en-CA', { year: 'numeric', month
     {products.length > 0 && (
       <aside class="container-x max-w-4xl pb-12">
         <h2 class="text-2xl font-bold">Products mentioned in this guide</h2>
-        <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
           {products.slice(0, 3).map((p) => (
-            <li class="rounded-2xl ring-1 ring-slate-200 p-5 flex flex-col text-center bg-white">
-              <p class="font-bold text-lg leading-snug">{p.name}</p>
-              <p class="mt-2 text-sm text-slate-600 flex-1">{p.why}</p>
-              <a href={amazonLink(p.query)} target="_blank" rel="sponsored nofollow noopener" class="mt-4 block rounded-lg bg-[#2c4a74] hover:bg-[#1f3656] text-white font-bold text-lg py-3 px-4 transition">Check price at Amazon</a>
+            <li class="rounded-xl ring-1 ring-slate-200 px-4 py-3 flex flex-col text-center bg-white">
+              <p class="font-bold leading-snug">{p.name}</p>
+              <p class="mt-1 text-xs text-slate-600 flex-1 line-clamp-2">{p.why}</p>
+              <a href={amazonLink(p.query)} target="_blank" rel="sponsored nofollow noopener" class="mt-3 block rounded-md bg-[#2c4a74] hover:bg-[#1f3656] text-white font-bold text-sm py-2 px-3 transition">Check price at Amazon</a>
             </li>
           ))}
         </ul>
