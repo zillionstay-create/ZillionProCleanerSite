@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import QuoteForm from './QuoteForm.astro';
 import Faq from './Faq.astro';
 import CtaBand from './CtaBand.astro';
-import { business, services, type Service } from '../data/site';
+import { business, services, type Service, pic } from '../data/site';
 
 const { s } = Astro.props as { s: Service };
 const others = services.filter((o) => o.slug !== s.slug);
@@ -46,7 +46,7 @@ const schema = [
           <a href={business.phoneHref} class="btn-light text-lg">Call {business.phone}</a>
         </div>
       </div>
-      <img src={s.image} alt={s.title} width="1600" height="900" class="rounded-3xl shadow-2xl aspect-[4/3] object-cover w-full" fetchpriority="high" />
+      <img {...pic(s.image)} alt={s.title} width="1600" height="900" class="rounded-3xl shadow-2xl aspect-[4/3] object-cover w-full" fetchpriority="high" />
     </div>
   </section>
 

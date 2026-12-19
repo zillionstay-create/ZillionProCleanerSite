@@ -1,7 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { business, services } from '../data/site';
+import { business, services, pic } from '../data/site';
 const { frontmatter } = Astro.props;
 const { title, description, date, image = '/images/hero-living-room.jpg', service } = frontmatter;
 const related = services.find((s) => s.slug === service);
@@ -40,7 +40,7 @@ const nice = new Date(date).toLocaleDateString('en-CA', { year: 'numeric', month
         <p class="mt-4 text-slate-600">{nice} · ZillionPro Cleaners</p>
       </div>
     </header>
-    <img src={image} alt="" width="1600" height="900" class="container-x max-w-4xl w-full aspect-[16/7] object-cover rounded-3xl -mt-2 mt-8" />
+    <img {...pic(image, '(min-width: 900px) 900px, 100vw')} alt="" width="1600" height="900" class="container-x max-w-4xl w-full aspect-[16/7] object-cover rounded-3xl -mt-2 mt-8" />
     <div class="container-x max-w-3xl py-10 prose-zp">
       <slot />
     </div>

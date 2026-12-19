@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { business, services, generalFaqs, serviceAreas } from '../data/site';
+import { business, services, generalFaqs, serviceAreas, pic } from '../data/site';
 
 const posts = Object.entries(import.meta.glob('./blog/*.md', { eager: true })).map(([path, m]: [string, any]) => ({ slug: path.replace('./blog/', '').replace('.md', ''), ...m.frontmatter })).slice(0, 3);
 const faqSchema = {
@@ -26,7 +26,7 @@ const steps = [
 <Layout
   title="ZillionPro Cleaners | House, Airbnb & Commercial Cleaning in Calgary"
   description="Calgary cleaning company for homes, Airbnb rentals, offices and post-construction. Deep cleans, move-out cleans and recurring service. Free quotes. Call 587-377-4721."
-  image="/images/hero-living-room.jpg"
+  image="/images/og-image.jpg"
   schema={[faqSchema]}
 >
   <section class="relative overflow-hidden bg-brand-50">
@@ -48,7 +48,7 @@ const steps = [
         </ul>
       </div>
       <div class="relative">
-        <img src="/images/hero-living-room.jpg" alt="Bright, freshly cleaned Calgary living room" width="1600" height="900" class="rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full" fetchpriority="high" />
+        <img {...pic('/images/hero-living-room.jpg')} alt="Bright, freshly cleaned Calgary living room" width="1600" height="900" class="rounded-3xl shadow-2xl object-cover aspect-[4/3] w-full" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -72,7 +72,7 @@ const steps = [
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s) => (
         <a href={`/${s.slug}`} class="group rounded-3xl overflow-hidden ring-1 ring-slate-100 hover:shadow-xl transition bg-white flex flex-col">
-          <img src={s.image} alt={s.title} width="1600" height="900" loading="lazy" class="aspect-[16/9] object-cover w-full group-hover:scale-[1.02] transition" />
+          <img {...pic(s.image, '(min-width: 1024px) 33vw, 100vw')} alt={s.title} width="1600" height="900" loading="lazy" class="aspect-[16/9] object-cover w-full group-hover:scale-[1.02] transition" />
           <div class="p-6 flex flex-col flex-1">
             <h3 class="text-xl font-bold">{s.short}</h3>
             <p class="mt-2 text-slate-600 text-sm flex-1">{s.metaDescription}</p>
@@ -110,7 +110,7 @@ const steps = [
         <a href="https://zillionstay.com" class="btn-light" target="_blank" rel="noopener">Visit ZillionStay →</a>
       </div>
     </div>
-    <img src="/images/hero-airbnb.jpg" alt="Guest-ready short-term rental bedroom in Calgary" width="1600" height="900" loading="lazy" class="rounded-3xl shadow-xl aspect-[4/3] object-cover w-full" />
+    <img {...pic('/images/hero-airbnb.jpg')} alt="Guest-ready short-term rental bedroom in Calgary" width="1600" height="900" loading="lazy" class="rounded-3xl shadow-xl aspect-[4/3] object-cover w-full" />
   </section>
 
   <section class="bg-brand-50">

@@ -263,3 +263,10 @@ export const towns: Town[] = [
     notes: ['Airbnb and vacation rental turnovers', 'Deep cleaning for larger family homes', 'Post-construction cleaning for new builds'],
   },
 ];
+
+// Responsive WebP versions of a /images/*.jpg path (originals kept for social share images).
+export const pic = (jpg: string, sizes = '(min-width: 1024px) 50vw, 100vw') => ({
+  src: jpg.replace(/\.jpg$/, '.webp'),
+  srcset: `${jpg.replace(/\.jpg$/, '-800.webp')} 800w, ${jpg.replace(/\.jpg$/, '.webp')} 1600w`,
+  sizes,
+});
