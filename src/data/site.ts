@@ -283,7 +283,7 @@ export const gallery = [
 ];
 
 // Amazon Associates. Product boxes only show once a tracking ID is set here.
-export const amazon = { store: 'https://www.amazon.ca', tag: '' };
+export const amazon = { store: 'https://www.amazon.ca', tag: 'zillionstor0a-20' };
 export const amazonLink = (query: string) =>
   `${amazon.store}/s?k=${encodeURIComponent(query)}${amazon.tag ? `&tag=${amazon.tag}` : ''}`;
 
