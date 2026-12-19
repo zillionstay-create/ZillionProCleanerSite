@@ -28,7 +28,7 @@ A clean workplace makes a good first impression on clients and helps keep your t
 - More people are calling in sick
 
 ## Daily tasks vs periodic tasks
-Some tasks need doing every visit: washrooms, kitchens, garbage, high-touch surfaces and floors in high-traffic areas. Others can be scheduled monthly or quarterly: baseboards, interior glass, vents, and inside appliances. A good cleaning plan spreads these out so your space is always presentable and you only pay for what you need.
+Some tasks need doing every visit: washrooms, kitchens, garbage, high-touch surfaces and floors in high-traffic areas. Between visits, keep [disinfecting wipes](amzn:disinfecting%20wipes%20bulk) handy and consider [touchless soap dispensers](amzn:touchless%20soap%20dispenser) and a labelled [recycling bin set](amzn:office%20recycling%20bins%20set). Others can be scheduled monthly or quarterly: baseboards, interior glass, vents, and inside appliances. A good cleaning plan spreads these out so your space is always presentable and you only pay for what you need.
 
 ## After-hours cleaning
 Most Calgary offices prefer cleaning in the evening or early morning so work isn't interrupted. Ask your cleaning provider whether they offer after-hours and weekend service.

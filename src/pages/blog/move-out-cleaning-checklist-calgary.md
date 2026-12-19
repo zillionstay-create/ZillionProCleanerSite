@@ -12,7 +12,7 @@ Moving out of a Calgary rental? Your damage deposit often depends on how clean y
 > Tip: Take dated photos of every room after you clean. Together with your move-in inspection report, they're your best protection if there's a dispute.
 
 ## Kitchen
-- Inside the oven, racks and the drawer underneath
+- Inside the oven, racks and the drawer underneath (a good [heavy-duty oven cleaner](amzn:heavy%20duty%20oven%20cleaner) saves hours)
 - Stovetop, burners or glass top, and the range hood filter
 - Inside the fridge and freezer (defrost if needed) and the seals
 - Inside the dishwasher and its filter
@@ -23,7 +23,7 @@ Moving out of a Calgary rental? Your damage deposit often depends on how clean y
 
 ## Bathrooms
 - Toilet, inside and out, including the base and behind it
-- Tub and shower: soap scum, grout and the shower door tracks
+- Tub and shower: soap scum, grout and the shower door tracks (a [grout brush set](amzn:grout%20cleaning%20brush%20set) helps)
 - Sink, faucet and mirror
 - Inside the vanity and medicine cabinet
 - Exhaust fan cover
@@ -38,7 +38,7 @@ Moving out of a Calgary rental? Your damage deposit often depends on how clean y
 - Vacuum and wash all floors; spot-clean carpets
 
 ## Don't forget
-- Walls: wipe off scuffs and marks (check your lease before you patch holes)
+- Walls: wipe off scuffs and marks with a [magic eraser](amzn:magic%20eraser%20sponges) (check your lease before you patch holes)
 - Entryway, closets and balcony
 - Laundry machines, inside the lint trap and drum
 - Garage or parking stall, if it's included in your lease

@@ -29,11 +29,11 @@ We use a checklist like this every week for the rentals we look after with our s
 - Scrub and disinfect the toilet, shower or tub, and sink
 - Remove every hair from drains, floors and corners
 - Polish mirrors and fixtures
-- Restock toilet paper, hand soap, shampoo and conditioner
-- Hang fresh towels, folded the same way every time
+- Restock toilet paper, hand soap, shampoo and conditioner. Wall-mounted [refill dispensers](amzn:shower%20dispenser%20bottles%20shampoo%20conditioner%20body%20wash) make this quicker.
+- Hang fresh towels, folded the same way every time. Bleachable [hotel-style white towels](amzn:hotel%20white%20bath%20towels%20set) look crisp in listing photos.
 
 ## 4. Bedrooms
-- Make beds with fresh linens, hotel-style
+- Make beds with fresh linens, hotel-style. Keep two [sheet sets](amzn:hotel%20collection%20bed%20sheets%20queen) per bed for fast turnovers.
 - Check under beds and in drawers and closets
 - Dust nightstands, lamps and headboards
 
@@ -49,7 +49,7 @@ We use a checklist like this every week for the rentals we look after with our s
 - Final walkthrough: lights off, blinds set, doors locked
 
 ## Calgary-specific tips
-- **Winter:** put out a boot tray and mat at the entrance; salt and gravel get tracked in fast.
+- **Winter:** put out a [boot tray and mat](amzn:boot%20tray%20entrance%20mat) at the entrance; salt and gravel get tracked in fast.
 - **Stampede week:** expect back-to-back stays and book your cleaners early.
 - **Chinook days:** dust settles quickly, so wipe window sills more often.
 

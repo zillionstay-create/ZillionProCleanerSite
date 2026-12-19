@@ -49,16 +49,12 @@ const nice = new Date(date).toLocaleDateString('en-CA', { year: 'numeric', month
     </div>
     {products.length > 0 && (
       <aside class="container-x max-w-3xl pb-10">
-        <h2 class="text-2xl font-bold">Products we recommend</h2>
-        <ul class="mt-5 grid gap-3">
-          {products.map((p) => (
-            <li class="rounded-2xl ring-1 ring-slate-200 p-5 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-              <div><p class="font-semibold">{p.name}</p><p class="text-sm text-slate-600 mt-1">{p.why}</p></div>
-              <a href={amazonLink(p.query)} target="_blank" rel="sponsored nofollow noopener" class="btn-light !py-2 shrink-0">View on Amazon</a>
-            </li>
+        <p class="text-sm font-semibold text-slate-500">Products mentioned</p>
+        <ul class="mt-2 grid grid-cols-3 gap-2">
+          {products.slice(0, 3).map((p) => (
+            <li><a href={amazonLink(p.query)} target="_blank" rel="sponsored nofollow noopener" class="block h-full rounded-xl ring-1 ring-slate-200 px-3 py-2 text-sm hover:ring-brand-500 hover:bg-brand-50"><span class="font-semibold line-clamp-2">{p.name}</span><span class="text-brand-700 text-xs">View on Amazon →</span></a></li>
           ))}
         </ul>
-        <p class="mt-3 text-xs text-slate-500">As an Amazon Associate, ZillionPro Cleaners earns from qualifying purchases.</p>
       </aside>
     )}
     {related && (

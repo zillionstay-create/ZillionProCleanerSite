@@ -32,6 +32,8 @@ Inside the oven or fridge, interior windows, laundry, or organizing are usually 
 
 Some Calgary cleaners charge by the hour, and others give a flat price. With hourly pricing, the final bill can creep up. **At ZillionPro Cleaners we give a fixed price before we start**, so you know exactly what you'll pay.
 
+Between professional cleans, a few basics go a long way: a pack of [microfibre cloths](amzn:microfiber%20cleaning%20cloths%20bulk), a [cordless stick vacuum](amzn:cordless%20stick%20vacuum) for quick pickups, and one refillable [all-purpose cleaner](amzn:all%20purpose%20cleaner%20concentrate).
+
 ## What about Airbnb cleaning?
 
 Short-term rental turnovers are priced per clean. Our [Airbnb turnovers start at $75](/airbnb-cleaning-calgary) for smaller units, with larger homes priced by bedrooms and bathrooms.
