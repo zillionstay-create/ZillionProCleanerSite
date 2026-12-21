@@ -27,7 +27,35 @@ const localBusiness = {
   priceRange: '$$',
   address: { '@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA' },
   areaServed: ['Calgary', 'Airdrie', 'Cochrane', 'Chestermere', 'Okotoks', 'High River', 'Strathmore'].map((n) => ({ '@type': 'City', name: n })),
+  parentOrganization: { '@id': `${business.url}/#organization` },
   sameAs: sisterSites.map((s) => s.url),
+};
+
+const mdPath = path === '/' ? '/index.md' : `${path}.md`;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${business.url}/#organization`,
+      name: business.name,
+      legalName: business.legalName,
+      url: business.url,
+      logo: `${business.url}/favicon.svg`,
+      email: business.email,
+      telephone: '+1-587-377-4721',
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+1-587-377-4721', email: business.email, areaServed: 'CA', availableLanguage: 'English' },
+      sameAs: sisterSites.map((s) => s.url),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${business.url}/#website`,
+      name: business.name,
+      url: business.url,
+      inLanguage: 'en-CA',
+      publisher: { '@id': `${business.url}/#organization` },
+    },
+  ],
 };
 
 const nav = [
@@ -47,6 +75,8 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="text/markdown" href={mdPath} />
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0284c7" />
     <meta property="og:type" content="website" />
@@ -57,6 +87,7 @@ const nav = [
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
@@ -115,6 +146,7 @@ const nav = [
             <li><a href="/pricing" class="hover:text-white">Pricing</a></li>
             <li><a href="/service-areas" class="hover:text-white">Service Areas</a></li>
             <li><a href="/blog" class="hover:text-white">Cleaning Tips & Guides</a></li>
+            <li><a href="/about" class="hover:text-white">About us</a></li>
             <li><a href="/contact" class="hover:text-white">Contact & Quote</a></li>
           </ul>
           <p class="text-white font-semibold mt-6">Our family of businesses</p>
@@ -132,7 +164,7 @@ const nav = [
         </div>
       </div>
       <div class="border-t border-white/10">
-        <p class="container-x py-5 text-xs">© {new Date().getFullYear()} ZillionPro Cleaners, operated by {business.legalName}. All rights reserved.</p>
+        <p class="container-x py-5 text-xs">© {new Date().getFullYear()} ZillionPro Cleaners, operated by {business.legalName}. All rights reserved. <a href="/privacy" class="underline hover:text-white ml-2">Privacy</a> <a href="/terms" class="underline hover:text-white ml-2">Terms</a></p>
       </div>
     </footer>
 

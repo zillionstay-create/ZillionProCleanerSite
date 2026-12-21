@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://zillionprocleaners.com',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you') && !page.includes('/404') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you') && !page.includes('/404'), lastmod: new Date() })],
   markdown: { rehypePlugins: [rehypeAmazon] },
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { business } from '../data/site';
+const updated = 'December 21, 2026';
+---
+<Layout title="Terms of Use | ZillionPro Cleaners" description="Terms of use for the ZillionPro Cleaners website, including quotes, pricing information and affiliate links.">
+  <section class="container-x py-16 max-w-3xl prose-zp">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-ink">Terms of Use</h1>
+    <p><em>Last updated {updated}</em></p>
+    <p>These terms cover your use of zillionprocleaners.com, run by {business.name}, operated by {business.legalName} in Calgary, Alberta. By using the site, you agree to them.</p>
+    <h2>Quotes and prices</h2>
+    <p>Prices on this site, such as "from" prices, are a guide. Your final price is the one in the written quote we give you, which depends on the size, condition and needs of your space. A booking is confirmed only when we confirm it with you directly.</p>
+    <h2>Website content</h2>
+    <p>Our guides and checklists are general information. They are not a guarantee of results for your specific home or business. Text, photos and design on this site belong to us and may not be copied without permission.</p>
+    <h2>Affiliate links</h2>
+    <p>Some blog posts contain Amazon.ca links. As an Amazon Associate we earn from qualifying purchases. Prices and availability are set by Amazon, and purchases are between you and Amazon.</p>
+    <h2>Other websites</h2>
+    <p>We link to other sites, including ZillionStay. We are not responsible for the content of sites we do not run.</p>
+    <h2>Liability</h2>
+    <p>The website is provided "as is". To the extent the law allows, we are not liable for losses that come from using the website itself.</p>
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of Alberta and the federal laws of Canada that apply there.</p>
+    <h2>Contact</h2>
+    <p>Questions? Email <a href={`mailto:${business.email}`}>{business.email}</a> or call <a href={business.phoneHref}>{business.phone}</a>.</p>
+  </section>
+</Layout>

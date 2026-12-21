@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, services, sisterSites, towns } from '../data/site';
+---
+<Layout title="About ZillionPro Cleaners | Calgary Cleaning Company" description="ZillionPro Cleaners is a Calgary cleaning company operated by Zillion Creative Solution Inc., offering home, Airbnb, commercial and post-construction cleaning.">
+  <section class="bg-brand-50">
+    <div class="container-x py-16 max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-extrabold">About ZillionPro Cleaners</h1>
+      <p class="mt-4 text-lg text-slate-600">A Calgary cleaning company for homes, short-term rentals, offices and newly built or renovated spaces.</p>
+    </div>
+  </section>
+  <section class="container-x py-14 max-w-3xl prose-zp">
+    <h2>Who we are</h2>
+    <p>ZillionPro Cleaners is operated by {business.legalName}, based in {business.city}, Alberta. We clean homes, Airbnb and other short-term rentals, offices and commercial spaces, and properties after construction or renovation.</p>
+    <p>We are part of the same family of businesses as <a href={sisterSites[0].url} target="_blank" rel="noopener">{sisterSites[0].name}</a>, which manages short-, mid- and long-term rentals. That work is where our turnover cleaning grew from.</p>
+    <h2>What we do</h2>
+    <ul>
+      {services.map((s) => <li><a href={`/${s.slug}`}>{s.short}</a>: {s.price}</li>)}
+    </ul>
+    <h2>Where we work</h2>
+    <p>Calgary and nearby communities, including {towns.map((t) => t.name).join(', ')}. See all <a href="/service-areas">service areas</a>.</p>
+    <h2>How to reach us</h2>
+    <ul>
+      <li>Phone: <a href={business.phoneHref}>{business.phone}</a></li>
+      <li>Email: <a href={`mailto:${business.email}`}>{business.email}</a></li>
+      <li>Quote form: <a href="/contact">request a free quote</a></li>
+    </ul>
+  </section>
+  <CtaBand />
+</Layout>

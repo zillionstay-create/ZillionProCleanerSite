@@ -3,7 +3,7 @@ import { services } from '../data/site';
 interface Props { compact?: boolean; preselect?: string }
 const { compact = false, preselect = '' } = Astro.props;
 ---
-<form action="/contact.php" method="post" class="grid gap-4 rounded-3xl bg-white p-6 md:p-8 shadow-xl ring-1 ring-slate-100">
+<form action="/contact.php" method="post" toolname="request_cleaning_quote" tooldescription="Request a free cleaning quote from ZillionPro Cleaners in Calgary. Give the customer name, phone, email, the service wanted and any details about the space." class="grid gap-4 rounded-3xl bg-white p-6 md:p-8 shadow-xl ring-1 ring-slate-100">
   <div class="grid gap-4 sm:grid-cols-2">
     <label class="grid gap-1 text-sm font-medium">Name *
       <input name="name" required autocomplete="name" class="rounded-xl border border-slate-300 px-4 py-3 font-normal focus:outline-brand-500" />

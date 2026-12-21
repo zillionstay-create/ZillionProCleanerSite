@@ -16,12 +16,33 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/([^.?\s]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
+# Markdown for agents that send Accept: text/markdown
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ /index.md [L,T=text/markdown,E=MDNEG:1]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+RewriteRule ^([^.]+)$ /$1.md [L,T=text/markdown,E=MDNEG:1]
+
 # Serve /page from page.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)$ $1.html [L]
 
 ErrorDocument 404 /404.html
+
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </If>
+  <FilesMatch "\.(html|md)$">
+    Header merge Vary Accept
+  </FilesMatch>
+  Header set Cache-Control "no-store" env=REDIRECT_MDNEG
+  Header set Cache-Control "no-store" env=MDNEG
+</IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
