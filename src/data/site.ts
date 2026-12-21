@@ -5,8 +5,10 @@ export const business = {
   phone: '587-377-4721',
   phoneHref: 'tel:+15873774721',
   email: 'hello@zillionprocleaners.com',
+  streetAddress: "58 Martha's Meadow Close",
   city: 'Calgary',
   region: 'AB',
+  postalCode: 'T3J 4N7',
   country: 'CA',
 };
 

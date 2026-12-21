@@ -7,6 +7,10 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://zillionprocleaners.com/$1 [R=301,L]
 
+# MCP server (read-only) and its server card
+RewriteRule ^mcp$ mcp.php [L]
+RewriteRule ^mcp/server-card$ .well-known/mcp/server-card.json [L,T=application/json]
+
 # Old site URLs
 RewriteRule ^auth/?$ / [R=301,L]
 RewriteRule ^admin(/.*)?$ / [R=301,L]
@@ -32,6 +36,7 @@ ErrorDocument 404 /404.html
 
 AddType "text/markdown; charset=utf-8" .md
 AddType "text/plain; charset=utf-8" .txt
+AddType "application/json; charset=utf-8" .json
 
 <IfModule mod_headers.c>
   <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">

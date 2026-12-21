@@ -48,6 +48,7 @@ const llms = `# ZillionPro Cleaners
 
 Contact: phone 587-377-4721, email hello@zillionprocleaners.com. Request a free quote at ${SITE}/contact.
 Every page is also available as Markdown: add .md to the URL (${SITE}/index.md for the homepage) or send Accept: text/markdown.
+MCP server (read-only, no sign-in): https://zillionprocleaners.com/mcp (Streamable HTTP). Server card: https://zillionprocleaners.com/.well-known/mcp/server-card.json
 
 ## Main pages
 ${core.map(line).join('\n')}
