@@ -227,7 +227,7 @@ export const serviceAreas = {
 };
 
 export const generalFaqs = [
-  { q: 'Are your cleaners insured?', a: 'Yes. ZillionPro Cleaners is a registered Alberta business and our cleaners are insured. Proof of insurance is available on request.' },
+  { q: 'Are your cleaners insured and covered by WCB?', a: 'Yes. ZillionPro Cleaners is a registered Alberta business with liability insurance and WCB Alberta coverage for our cleaners. Proof of insurance and a WCB clearance letter are available on request.' },
   { q: 'Do you bring your own supplies?', a: 'Yes. We bring all equipment and products. If you prefer specific or eco-friendly products, just let us know.' },
   { q: 'How do I get a quote?', a: 'Call or text 587-377-4721, or fill out the quote form. We usually reply the same day.' },
   { q: 'Do you offer discounts for recurring cleaning?', a: 'Yes. Weekly, bi-weekly and contract clients get lower rates than one-time cleans.' },
