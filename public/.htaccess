@@ -35,7 +35,7 @@ AddType "text/plain; charset=utf-8" .txt
 
 <IfModule mod_headers.c>
   <If "%{REQUEST_URI} == '/' || %{REQUEST_URI} == '/index.html' || %{REQUEST_URI} == '/index.md'">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
   </If>
   <FilesMatch "\.(html|md)$">
     Header merge Vary Accept
