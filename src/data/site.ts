@@ -16,6 +16,31 @@ export const sisterSites = [
   { name: 'ZillionStay', desc: 'Short-, mid- and long-term rentals & property management', url: 'https://zillionstay.com' },
 ];
 
+// Current opening, shown on /careers. Update validThrough (or remove the page and footer link) when hiring ends.
+export const job = {
+  title: 'Cleaner',
+  hourlyPay: 20,
+  openings: 3,
+  datePosted: '2026-12-25',
+  validThrough: '2027-01-31T23:59:59-07:00',
+  summary: 'We are hiring 2 to 3 cleaners in Calgary. We clean homes, Airbnb rentals, offices and newly renovated spaces.',
+  duties: [
+    'Clean kitchens, bathrooms, bedrooms and living areas using a checklist',
+    'Make beds, change linens and set up rentals for the next guest',
+    'Vacuum, mop, dust and take out garbage',
+    'Take photos of finished work and report damage or low supplies',
+  ],
+  needs: [
+    'To be reliable and on time',
+    'To be legally able to work in Canada',
+    'A dependable way to get to jobs around Calgary',
+    'A phone for schedules and photos',
+    'To be able to lift, bend and stand for a full shift',
+    'To agree to a background check and give two references',
+  ],
+  hours: 'Weekday and weekend shifts. Tell us when you are available. Cleaning or hotel housekeeping experience is a plus. We supply the products and equipment.',
+};
+
 export type Service = {
   slug: string;
   short: string;

@@ -7,7 +7,7 @@ import { parse } from 'node-html-parser';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const SITE = 'https://zillionprocleaners.com';
-const SKIP = new Set(['404.html', 'thank-you.html']);
+const SKIP = new Set(['404.html', 'thank-you.html', 'application-received.html']);
 
 const td = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced' });
 td.remove(['script', 'style', 'svg', 'form', 'noscript', 'iframe', 'button']);
@@ -38,7 +38,7 @@ const line = (p) => `- [${p.title}](${p.url}): ${p.desc}`;
 const services = pick((r) => /^(airbnb|residential|deep|move|commercial|post-construction)-.*\.html$/.test(r));
 const towns = pick((r) => r.startsWith('cleaning-services-'));
 const blog = pick((r) => r.startsWith('blog/'));
-const core = ['index.html', 'pricing.html', 'service-areas.html', 'contact.html', 'about.html', 'blog.html']
+const core = ['index.html', 'pricing.html', 'service-areas.html', 'contact.html', 'about.html', 'careers.html', 'blog.html']
   .map((r) => pages.find((p) => p.rel === r)).filter(Boolean);
 const legal = pick((r) => r === 'privacy.html' || r === 'terms.html');
 
