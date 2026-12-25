@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { business, job } from '../data/site';
+
+const jobPosting = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `<p>${job.summary}</p><p>What you will do:</p><ul>${job.duties.map((d) => `<li>${d}</li>`).join('')}</ul><p>What you need:</p><ul>${job.needs.map((n) => `<li>${n}</li>`).join('')}</ul><p>${job.hours}</p>`,
+  datePosted: job.datePosted,
+  validThrough: job.validThrough,
+  hiringOrganization: { '@type': 'Organization', name: business.name, sameAs: business.url, logo: `${business.url}/favicon.svg` },
+  jobLocation: {
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.region, addressCountry: business.country },
+  },
+  baseSalary: {
+    '@type': 'MonetaryAmount',
+    currency: 'CAD',
+    value: { '@type': 'QuantitativeValue', value: job.hourlyPay, unitText: 'HOUR' },
+  },
+  totalJobOpenings: job.openings,
+  directApply: true,
+};
+const input = 'w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 font-normal focus:outline-brand-500';
+---
+<Layout title="Cleaning Jobs Calgary | $20/Hour | ZillionPro Cleaners" description={`Now hiring cleaners in Calgary at $${job.hourlyPay} an hour. Homes, Airbnb rentals and offices, weekday and weekend shifts. Apply online in two minutes.`} schema={[jobPosting]}>
+  <section class="bg-brand-50">
+    <div class="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-2 items-start">
+      <div>
+        <p class="eyebrow">Now hiring</p>
+        <h1 class="mt-2 text-4xl md:text-5xl font-extrabold">Cleaning jobs in Calgary</h1>
+        <p class="mt-4 text-2xl font-bold text-brand-700">${job.hourlyPay} an hour, start right away</p>
+        <p class="mt-4 text-lg text-slate-600">{job.summary}</p>
+        <a href="#apply" class="btn-primary mt-6 lg:hidden">Apply now</a>
+        <div class="prose-zp">
+          <h2>What you will do</h2>
+          <ul>{job.duties.map((d) => <li>{d}</li>)}</ul>
+          <h2>What you need</h2>
+          <ul>{job.needs.map((n) => <li>{n}</li>)}</ul>
+          <h2>Hours and experience</h2>
+          <p>{job.hours}</p>
+        </div>
+      </div>
+      <div id="apply" class="scroll-mt-24 lg:sticky lg:top-24">
+        <form action="/apply.php" method="post" class="grid gap-4 rounded-3xl bg-white p-6 md:p-8 shadow-xl ring-1 ring-slate-100">
+          <h2 class="text-2xl font-bold">Apply now</h2>
+          <p id="form-error" hidden role="alert" class="rounded-xl bg-red-50 p-3 text-sm text-red-800">Something was missing, so your application was not sent. Please check your details and try again.</p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-1 text-sm font-medium">Name *<input name="name" required maxlength="100" autocomplete="name" class={input} /></label>
+            <label class="grid gap-1 text-sm font-medium">Phone *<input name="phone" type="tel" required maxlength="40" autocomplete="tel" class={input} /></label>
+          </div>
+          <label class="grid gap-1 text-sm font-medium">Email<input name="email" type="email" maxlength="150" autocomplete="email" class={input} /></label>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-1 text-sm font-medium">Your area of Calgary<input name="area" maxlength="100" class={input} /></label>
+            <label class="grid gap-1 text-sm font-medium">When can you start?<input name="start" maxlength="100" class={input} /></label>
+          </div>
+          <label class="grid gap-1 text-sm font-medium">Days and times you can work *<input name="availability" required maxlength="300" placeholder="For example: Mon to Fri mornings, Saturdays" class={input} /></label>
+          <label class="grid gap-1 text-sm font-medium">How will you get to jobs?<input name="transport" maxlength="100" placeholder="Car, transit, other" class={input} /></label>
+          <label class="grid gap-1 text-sm font-medium">Cleaning experience<textarea name="experience" rows="4" maxlength="3000" placeholder="None is fine. Tell us what you have done." class={input}></textarea></label>
+          <label class="flex items-start gap-3 text-sm"><input type="checkbox" name="eligible" value="Yes" required class="mt-1" /> <span>I am legally able to work in Canada. *</span></label>
+          <div class="hidden" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button type="submit" class="btn-primary w-full text-lg">Send my application</button>
+          <p class="text-sm text-slate-600 text-center">Prefer to text? Send your name and availability to <a class="font-semibold text-brand-700" href={`sms:${business.phoneHref.slice(4)}`}>{business.phone}</a>.</p>
+          <p class="text-xs text-slate-500 text-center">We use your details only for hiring. See our <a href="/privacy" class="underline">privacy policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('error')) document.getElementById('form-error').hidden = false;
+  </script>
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { business } from '../data/site';
+---
+<Layout title="Application Received | ZillionPro Cleaners" description="Thanks for applying." noindex>
+  <section class="container-x py-24 text-center max-w-2xl">
+    <h1 class="mt-4 text-4xl font-extrabold">Thanks for applying!</h1>
+    <p class="mt-4 text-lg text-slate-600">We have your application and will contact you by phone or text if it looks like a fit. Questions? Call or text <a class="text-brand-700 font-semibold" href={business.phoneHref}>{business.phone}</a>.</p>
+    <a href="/" class="btn-primary mt-8">Back to home</a>
+  </section>
+</Layout>
