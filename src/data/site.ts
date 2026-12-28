@@ -1,6 +1,6 @@
 export const business = {
-  name: 'ZillionPro Cleaners',
-  legalName: 'Zillion Creative Solution Inc.',
+  name: 'Zillion Pro Cleaners',
+  legalName: 'Zillion Creative Solutions Inc.',
   url: 'https://zillionprocleaners.com',
   phone: '587-377-4721',
   phoneHref: 'tel:+15873774721',
@@ -21,7 +21,7 @@ export const job = {
   title: 'Cleaner',
   hourlyPay: 20,
   openings: 3,
-  datePosted: '2026-12-25',
+  datePosted: '2026-12-28',
   validThrough: '2027-01-31T23:59:59-07:00',
   summary: 'We are hiring 2 to 3 cleaners in Calgary. We clean homes, Airbnb rentals, offices and newly renovated spaces.',
   duties: [
@@ -252,7 +252,7 @@ export const serviceAreas = {
 };
 
 export const generalFaqs = [
-  { q: 'Are your cleaners insured and covered by WCB?', a: 'Yes. ZillionPro Cleaners is a registered Alberta business with liability insurance and WCB Alberta coverage for our cleaners. Proof of insurance and a WCB clearance letter are available on request.' },
+  { q: 'Are your cleaners insured and covered by WCB?', a: 'Yes. Zillion Pro Cleaners is a registered Alberta business with liability insurance and WCB Alberta coverage for our cleaners. Proof of insurance and a WCB clearance letter are available on request.' },
   { q: 'Do you bring your own supplies?', a: 'Yes. We bring all equipment and products. If you prefer specific or eco-friendly products, just let us know.' },
   { q: 'How do I get a quote?', a: 'Call or text 587-377-4721, or fill out the quote form. We usually reply the same day.' },
   { q: 'Do you offer discounts for recurring cleaning?', a: 'Yes. Weekly, bi-weekly and contract clients get lower rates than one-time cleans.' },
@@ -279,7 +279,7 @@ export const towns: Town[] = [
     slug: 'cleaning-services-okotoks',
     name: 'Okotoks',
     drive: 'south of Calgary on Highway 2A',
-    intro: 'Okotoks families and businesses trust ZillionPro Cleaners for reliable, insured cleaning with clear, fixed pricing and no hourly surprises.',
+    intro: 'Okotoks families and businesses trust Zillion Pro Cleaners for reliable, insured cleaning with clear, fixed pricing and no hourly surprises.',
     notes: ['Recurring weekly and bi-weekly house cleaning', 'Move-in and move-out cleaning for renters and sellers', 'Renovation cleanup for homeowners and contractors'],
   },
   {

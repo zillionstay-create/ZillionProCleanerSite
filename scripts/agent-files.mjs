@@ -28,7 +28,7 @@ for (const file of walk(DIST)) {
   const url = rel === 'index.html' ? `${SITE}/` : `${SITE}/${rel.replace(/\.html$/, '')}`;
   const main = doc.querySelector('main')?.innerHTML ?? '';
   const body = td.turndown(main).replace(/\n{3,}/g, '\n\n').replace(/\]\(\//g, `](${SITE}/`).trim();
-  const md = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nurl: ${url}\n---\n\n${body}\n\n---\nZillionPro Cleaners · Calgary, Alberta · Phone 587-377-4721 · hello@zillionprocleaners.com · Free quote: ${SITE}/contact\n`;
+  const md = `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nurl: ${url}\n---\n\n${body}\n\n---\nZillion Pro Cleaners · Calgary, Alberta · Phone 587-377-4721 · hello@zillionprocleaners.com · Free quote: ${SITE}/contact\n`;
   writeFileSync(file.replace(/\.html$/, '.md'), md);
   pages.push({ rel, url, title: title.split(' | ')[0], desc });
 }
@@ -42,9 +42,9 @@ const core = ['index.html', 'pricing.html', 'service-areas.html', 'contact.html'
   .map((r) => pages.find((p) => p.rel === r)).filter(Boolean);
 const legal = pick((r) => r === 'privacy.html' || r === 'terms.html');
 
-const llms = `# ZillionPro Cleaners
+const llms = `# Zillion Pro Cleaners
 
-> Professional cleaning company in Calgary, Alberta, Canada. Residential, deep, move-in/move-out, Airbnb and short-term rental turnover (from $75), commercial and post-construction cleaning in Calgary, Airdrie, Cochrane, Chestermere and Okotoks. Operated by Zillion Creative Solution Inc.
+> Professional cleaning company in Calgary, Alberta, Canada. Residential, deep, move-in/move-out, Airbnb and short-term rental turnover (from $75), commercial and post-construction cleaning in Calgary, Airdrie, Cochrane, Chestermere and Okotoks. Operated by Zillion Creative Solutions Inc.
 
 Contact: phone 587-377-4721, email hello@zillionprocleaners.com. Request a free quote at ${SITE}/contact.
 Every page is also available as Markdown: add .md to the URL (${SITE}/index.md for the homepage) or send Accept: text/markdown.

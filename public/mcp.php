@@ -1,6 +1,6 @@
 <?php
 /**
- * ZillionPro Cleaners MCP server (read-only, no auth).
+ * Zillion Pro Cleaners MCP server (read-only, no auth).
  * Streamable HTTP transport, JSON responses only (no SSE, no sessions).
  * Supports the 2026-07-28 protocol (server/discover, per-request _meta)
  * and older clients that start with initialize (2025-03-26 .. 2025-11-25).
@@ -10,7 +10,7 @@
 const SERVER_NAME = 'com.zillionprocleaners/info';
 const SERVER_VERSION = '1.0.0';
 const VERSIONS = ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26'];
-const INSTRUCTIONS = 'Information about ZillionPro Cleaners, a cleaning company in Calgary, Alberta, Canada: services, published prices, service areas, FAQs, cleaning guides and how to request a quote. This server is read-only: it cannot book or submit quotes. To request a quote, send the person to the quoteUrl, or give them the phone number or email.';
+const INSTRUCTIONS = 'Information about Zillion Pro Cleaners, a cleaning company in Calgary, Alberta, Canada: services, published prices, service areas, FAQs, cleaning guides and how to request a quote. This server is read-only: it cannot book or submit quotes. To request a quote, send the person to the quoteUrl, or give them the phone number or email.';
 
 if (!function_exists('array_is_list')) {
   function array_is_list(array $a): bool { return $a === [] || array_keys($a) === range(0, count($a) - 1); }
@@ -65,7 +65,7 @@ function tools(): array {
   $none = ['type' => 'object', 'properties' => new stdClass(), 'additionalProperties' => false];
   return [
     ['name' => 'get_business_info', 'title' => 'Business info and contact',
-     'description' => 'Name, phone, email, address, website and quote link for ZillionPro Cleaners in Calgary.',
+     'description' => 'Name, phone, email, address, website and quote link for Zillion Pro Cleaners in Calgary.',
      'inputSchema' => $none, 'annotations' => $ro],
     ['name' => 'list_services', 'title' => 'List cleaning services',
      'description' => 'All cleaning services with starting price or pricing note, a short summary and page link.',
@@ -75,7 +75,7 @@ function tools(): array {
      'inputSchema' => ['type' => 'object', 'properties' => ['service' => ['type' => 'string', 'description' => 'Service id or name']], 'required' => ['service'], 'additionalProperties' => false],
      'annotations' => $ro],
     ['name' => 'get_service_areas', 'title' => 'Service areas',
-     'description' => 'Calgary neighbourhoods and nearby towns that ZillionPro Cleaners serves. Pass a place to check it.',
+     'description' => 'Calgary neighbourhoods and nearby towns that Zillion Pro Cleaners serves. Pass a place to check it.',
      'inputSchema' => ['type' => 'object', 'properties' => ['place' => ['type' => 'string', 'description' => 'Optional town or neighbourhood to check']], 'additionalProperties' => false],
      'annotations' => $ro],
     ['name' => 'search_faqs_and_guides', 'title' => 'Search FAQs and guides',
@@ -140,7 +140,7 @@ function call_tool(array $data, string $name, array $args) {
         'quoteForm' => $s ? $s['quoteUrl'] : $b['quoteUrl'],
         'service' => $s['name'] ?? null,
         'phone' => $b['phone'], 'email' => $b['email'],
-        'steps' => ['Open the quote form or call/text the phone number.', 'Share the service, address or area, size of the space and preferred date.', 'ZillionPro Cleaners replies with a fixed-price quote, usually the same day.'],
+        'steps' => ['Open the quote form or call/text the phone number.', 'Share the service, address or area, size of the space and preferred date.', 'Zillion Pro Cleaners replies with a fixed-price quote, usually the same day.'],
       ];
   }
   return null;
@@ -154,7 +154,7 @@ function handle(array $m, array $data): ?array {
   if ($isNotification) return null;
   $params = is_array($m['params'] ?? null) ? $m['params'] : [];
 
-  $serverInfo = ['name' => SERVER_NAME, 'title' => 'ZillionPro Cleaners', 'version' => SERVER_VERSION, 'websiteUrl' => 'https://zillionprocleaners.com'];
+  $serverInfo = ['name' => SERVER_NAME, 'title' => 'Zillion Pro Cleaners', 'version' => SERVER_VERSION, 'websiteUrl' => 'https://zillionprocleaners.com'];
   $caps = ['tools' => ['listChanged' => false]];
   $ok = fn(array $r) => ['jsonrpc' => '2.0', 'id' => $id, 'result' => $r];
 

@@ -1,4 +1,4 @@
-# ZillionPro Cleaners website
+# Zillion Pro Cleaners website
 
 Static site for https://zillionprocleaners.com, built with Astro + Tailwind.
 

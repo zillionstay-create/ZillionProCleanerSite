@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "com.zillionprocleaners/info",
   "version": "1.0.0",
-  "title": "ZillionPro Cleaners",
-  "description": "Read-only info on ZillionPro Cleaners in Calgary: services, prices, service areas, FAQs, quotes.",
+  "title": "Zillion Pro Cleaners",
+  "description": "Read-only info on Zillion Pro Cleaners in Calgary: services, prices, service areas, FAQs, quotes.",
   "websiteUrl": "https://zillionprocleaners.com",
   "icons": [{ "src": "https://zillionprocleaners.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
   "remotes": [
