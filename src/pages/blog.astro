@@ -6,7 +6,7 @@ const posts = Object.entries(import.meta.glob('./blog/*.md', { eager: true }))
   .map(([path, mod]: [string, any]) => ({ slug: path.replace('./blog/', '').replace('.md', ''), ...mod.frontmatter }))
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 ---
-<Layout title="Cleaning Tips & Guides | ZillionPro Cleaners Blog" description="Cleaning guides for Calgary homeowners, renters, Airbnb hosts and businesses: checklists, pricing guides and expert tips from ZillionPro Cleaners.">
+<Layout title="Cleaning Tips & Guides | Zillion Pro Cleaners Blog" description="Cleaning guides for Calgary homeowners, renters, Airbnb hosts and businesses: checklists, pricing guides and expert tips from Zillion Pro Cleaners.">
   <section class="bg-brand-50">
     <div class="container-x py-16 text-center max-w-3xl">
       <h1 class="text-4xl md:text-5xl font-extrabold">Cleaning tips & guides</h1>
